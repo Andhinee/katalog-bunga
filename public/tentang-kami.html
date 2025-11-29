@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tentang Kami - FloristPedia</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .about-content { max-width: 800px; margin: 0 auto; text-align: justify; }
+        .vision-mission { display: flex; gap: 2rem; margin-top: 3rem; text-align: left; }
+        .vm-box { flex: 1; background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        .vm-box h3 { color: var(--primary); margin-bottom: 1rem; }
+        @media (max-width: 768px) { .vision-mission { flex-direction: column; } }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">FloristPedia</div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="jenis-bunga.html">Jenis Bunga</a>
+            <a href="galeri.html">Galeri</a>
+            <a href="artikel.html">Artikel</a>
+            <a href="tentang-kami.html" class="active">Tentang Kami</a>
+        </div>
+    </nav>
+
+    <header class="hero" style="height: 40vh; background-position: bottom;">
+        <h1>Mengenal FloristPedia</h1>
+        <p>Jembatan antara manusia dan keindahan alam.</p>
+    </header>
+
+    <section>
+        <div class="section-title">Siapa Kami?</div>
+        <div class="about-content">
+            <p>
+                FloristPedia hadir sebagai platform ensiklopedia digital yang didedikasikan untuk mendokumentasikan keanekaragaman flora dari seluruh penjuru dunia. 
+                Kami percaya bahwa setiap bunga memiliki cerita, makna, dan karakteristik unik yang layak untuk dipelajari.
+            </p>
+            <br>
+            <p>
+                Dibuat pada tahun 2025, website ini bertujuan membantu pecinta tanaman, pelajar, dan florist untuk mendapatkan akses informasi yang akurat namun mudah dipahami mengenai perawatan dan klasifikasi bunga.
+            </p>
+
+            <div class="vision-mission">
+                <div class="vm-box">
+                    <h3>Visi</h3>
+                    <p>Menjadi pusat informasi botani digital terlengkap dan paling estetis di Indonesia yang dapat diakses oleh siapa saja.</p>
+                </div>
+                <div class="vm-box">
+                    <h3>Misi</h3>
+                    <ul>
+                        <li>Menyediakan database bunga yang akurat dan terupdate.</li>
+                        <li>Mengedukasi masyarakat tentang cara merawat tanaman dengan benar.</li>
+                        <li>Menyajikan visualisasi flora yang memanjakan mata.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section style="background: #f4f4f4;">
+        <h2 class="section-title">Kontak Kami</h2>
+        <div style="text-align: center;">
+            <p>Punya pertanyaan atau ingin berkolaborasi?</p>
+            <p>Email: <strong>halo@floristpedia.com</strong></p>
+            <p>Instagram: <strong>@floristpedia_id</strong></p>
+        </div>
+    </section>
+
+    <footer>&copy; 2025 FloristPedia.</footer>
+</body>
+</html>

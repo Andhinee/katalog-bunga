@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artikel & Tips - FloristPedia</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <div class="logo">FloristPedia</div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="jenis-bunga.html">Jenis Bunga</a>
+            <a href="galeri.html">Galeri</a>
+            <a href="artikel.html" class="active">Artikel</a>
+            <a href="tentang-kami.html">Tentang Kami</a>
+        </div>
+    </nav>
+
+    <header class="hero" style="height: 40vh; background-image: url('https://images.unsplash.com/photo-1507290439931-a861b5a38200?q=80&w=1920');">
+        <h1>Wawasan Dunia Flora</h1>
+        <p>Tips perawatan, fakta unik, dan inspirasi dekorasi bunga.</p>
+    </header>
+
+    <section>
+        <div class="section-title">Artikel Terbaru</div>
+        
+        <div id="article-list" class="grid-container">
+            <p style="text-align:center;">Memuat artikel...</p>
+        </div>
+    </section>
+
+    <section style="background-color: var(--accent); border-radius: 20px;">
+        <h2 class="section-title">Rekomendasi Topik</h2>
+        <ul style="list-style: none; text-align: center; font-size: 1.1rem; line-height: 2;">
+            <li>🌱 Cara Merawat Bunga untuk Pemula</li>
+            <li>🎨 Makna Warna-warna Bunga Mawar</li>
+            <li>🏡 5 Bunga Terbaik untuk Indoor</li>
+        </ul>
+    </section>
+
+    <footer>&copy; 2025 FloristPedia.</footer>
+    <script src="script.js"></script>
+    <script>
+        // Script Khusus untuk Load Artikel
+        async function loadArticles() {
+            const container = document.getElementById('article-list');
+            try {
+                // Fetch dari API yang sudah dibuat di index.js
+                const response = await fetch('/api/articles'); 
+                const articles = await response.json();
+
+                if (articles.length === 0) {
+                    container.innerHTML = '<p>Belum ada artikel yang tersedia.</p>';
+                    return;
+                }
+
+                container.innerHTML = articles.map(art => `
+                    <div class="card">
+                        <img src="${art.image_url || 'https://source.unsplash.com/random/400x300/?flower,paper'}" alt="${art.title}">
+                        <div class="card-content">
+                            <h3 class="card-title">${art.title}</h3>
+                            <p>${art.summary || 'Klik tombol di bawah untuk membaca selengkapnya.'}</p>
+                            <br>
+                            <button class="btn-cta" style="font-size:0.8rem; padding:8px 20px;" onclick="alert('Fitur baca detail akan segera hadir!')">Baca Selengkapnya</button>
+                        </div>
+                    </div>
+                `).join('');
+            } catch (error) {
+                console.error(error);
+                container.innerHTML = '<p>Gagal memuat artikel.</p>';
+            }
+        }
+        
+        // Panggil fungsi saat halaman siap
+        document.addEventListener('DOMContentLoaded', loadArticles);
+    </script>
+</body>
+</html>

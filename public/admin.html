@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Upload Bunga</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <div class="logo">Admin Panel</div>
+        <div class="nav-links"><a href="index.html">Kembali ke Home</a></div>
+    </nav>
+
+    <section>
+        <h2 class="section-title">Tambah Data Bunga Baru</h2>
+        <form id="upload-form" style="max-width: 500px; margin: auto;">
+            <label>Nama Bunga</label>
+            <input type="text" name="name" required placeholder="Contoh: Mawar Merah">
+            
+            <label>Nama Latin</label>
+            <input type="text" name="latin_name" placeholder="Contoh: Rosa">
+
+            <label>Kategori</label>
+            <select name="category">
+                <option value="Bunga Hias">Bunga Hias</option>
+                <option value="Bunga Tropis">Bunga Tropis</option>
+                <option value="Bunga Musiman">Bunga Musiman</option>
+                <option value="Bunga Liar">Bunga Liar</option>
+                <option value="Bunga Populer">Bunga Populer</option>
+            </select>
+
+            <label>Deskripsi</label>
+            <textarea name="description" rows="4"></textarea>
+
+            <label>Makna</label>
+            <input type="text" name="meaning">
+
+            <label>Tips Perawatan</label>
+            <textarea name="care_tips"></textarea>
+
+            <label>Upload Foto (Dari Lokal)</label>
+            <input type="file" name="image" required accept="image/*">
+
+            <button type="submit" id="btn-submit" class="btn-cta">Upload Bunga</button>
+        </form>
+    </section>
+    <script src="script.js"></script>
+</body>
+</html>
